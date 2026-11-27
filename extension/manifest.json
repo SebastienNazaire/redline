@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Redline: private grammar checker",
   "short_name": "Redline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Spelling and grammar suggestions as you type, on any website. Runs entirely on your device; nothing you write is sent anywhere.",
   "homepage_url": "https://github.com/SebastienNazaire/redline",
   "minimum_chrome_version": "116",

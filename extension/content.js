@@ -684,6 +684,8 @@
   // ---------------------------------------------------------------------------
   // Suggestion card
   // ---------------------------------------------------------------------------
+  const isSpelling = (lint) => lint.kind === 'Spelling' || lint.spelling;
+
   function suggestionLabel(lint, s) {
     if (s.kind === 1 || (s.kind === 0 && !s.text)) return `Remove “${lint.problem}”`;
     if (s.kind === 2) return `Add “${s.text}”`;
@@ -715,7 +717,7 @@
     const ignore = h('button', 'link', 'Ignore');
     ignore.addEventListener('click', () => ignoreLint(t, lint));
     actions.append(ignore);
-    if (lint.kind === 'Spelling' && /^[\p{L}\p{M}'’-]+$/u.test(lint.problem)) {
+    if (isSpelling(lint) && /^[\p{L}\p{M}'’-]+$/u.test(lint.problem)) {
       const add = h('button', 'link', 'Add to dictionary');
       add.addEventListener('click', () => addWord(lint));
       actions.append(add);
@@ -782,7 +784,7 @@
 
   async function addWord(lint) {
     const word = lint.problem;
-    for (const t of fields.values()) t.lints = t.lints.filter((l) => !(l.kind === 'Spelling' && l.problem === word));
+    for (const t of fields.values()) t.lints = t.lints.filter((l) => !(isSpelling(l) && l.problem === word));
     closeCard();
     scheduleRender();
     try { await api.send({ type: 'rl:addWord', word }); } catch {}

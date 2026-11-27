@@ -1,6 +1,6 @@
 ﻿{
   "name": "redline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "A private, open-source grammar and spelling checker that works in text boxes on any website. Runs entirely on your device.",
   "type": "module",

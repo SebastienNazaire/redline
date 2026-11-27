@@ -235,6 +235,22 @@ try {
   st = await until(async () => { const o = await overlay(page); return o.badge && o.badge.text === '1' && o; }, { timeout: 6000 });
   ok(!!st, 'removing the word flags it again');
 
+  console.log('\nSuggestion ranking');
+  await page.$eval('#ta', (el) => { el.value = 'The results are suprising, but I mispelled untill now.'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+  st = await until(async () => { const o = await overlay(page); return o.badge && o.badge.text === '3' && o; }, { timeout: 6000 });
+  ok(!!st, `three misspellings flagged (${st && st.badge && st.badge.text})`);
+  if (st) {
+    await page.mouse.click(st.badge.x, st.badge.y);
+    st = await until(async () => { const o = await overlay(page); return o.panel && o; }, { timeout: 3000 });
+    // Each panel row reads "<typo> <top fix>", followed by the explanation.
+    const tops = await page.evaluate(() => [...document.querySelector('redline-overlay').shadowRoot.querySelectorAll('.panel .item .row')]
+      .map((r) => r.lastElementChild.textContent.trim()));
+    ok(tops.includes('surprising') && !tops.includes('sup rising'), `"suprising" → "surprising", not "sup rising" (${tops.join(' / ')})`);
+    ok(tops.includes('misspelled'), '"mispelled" → "misspelled", not "mi spelled"');
+    ok(tops.includes('until'), '"untill" → "until", not "distill"');
+    await page.keyboard.press('Escape');
+  }
+
   console.log('\nWebsite demo (extension installed)');
   const site = await browser.newPage();
   await site.goto(`${base}/`);
