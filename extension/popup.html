@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redline</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" alt="" width="28" height="28">
+    <div>
+      <h1>Redline</h1>
+      <p class="tag">Private grammar checker</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <label class="row">
+      <span>Check my writing</span>
+      <input type="checkbox" id="enabled" class="switch">
+    </label>
+    <label class="row">
+      <span>On <b id="site">this site</b></span>
+      <input type="checkbox" id="siteEnabled" class="switch">
+    </label>
+    <label class="row">
+      <span>Hide the browser's red squiggles</span>
+      <input type="checkbox" id="hideNative" class="switch">
+    </label>
+    <label class="row">
+      <span>English</span>
+      <select id="dialect">
+        <option value="American">American</option>
+        <option value="British">British</option>
+        <option value="Canadian">Canadian</option>
+        <option value="Australian">Australian</option>
+        <option value="Indian">Indian</option>
+      </select>
+    </label>
+  </section>
+
+  <details class="card" id="dict">
+    <summary>Personal dictionary <span class="count" id="wordCount">0</span></summary>
+    <form id="addWord">
+      <input id="newWord" placeholder="Add a word" autocomplete="off" spellcheck="false">
+      <button type="submit">Add</button>
+    </form>
+    <ul id="words"></ul>
+  </details>
+
+  <button id="resetIgnored" class="link">Bring back suggestions I ignored</button>
+
+  <footer>Checks run on your device. Nothing you type leaves your computer. Engine: <a href="https://writewithharper.com" target="_blank" rel="noopener">Harper</a>.</footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

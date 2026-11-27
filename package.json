@@ -1,0 +1,19 @@
+﻿{
+  "name": "redline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A private, open-source grammar and spelling checker that works in text boxes on any website. Runs entirely on your device.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "vendor": "node scripts/vendor-harper.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node tests/e2e.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "harper.js": "3.2.0",
+    "puppeteer-core": "25.17.0"
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redline test page</title>
+  <style>
+    body { font: 16px/1.5 Georgia, serif; margin: 30px; width: 700px; }
+    textarea, [contenteditable] { display: block; width: 640px; margin: 0 0 24px; padding: 10px; border: 1px solid #999; font: inherit; }
+    textarea { height: 120px; }
+    [contenteditable] { min-height: 80px; }
+    .scrolly { height: 80px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <textarea id="ta" placeholder="textarea"></textarea>
+  <div id="ce" contenteditable="true">
+    <p>The team <b>have</b> finished the report.</p>
+    <p>Could you <i>definately</i> review it?</p>
+  </div>
+  <input id="single" type="text" value="This is a singel line">
+  <textarea id="optout" data-gramm="false">This is optd out</textarea>
+  <textarea id="long" class="scrolly"></textarea>
+  <iframe id="frame" style="width: 680px; height: 140px; border: 1px solid #ccc"
+    srcdoc="<textarea id='inner' style='width:600px;height:90px;font:16px Georgia'>An other mistake hapened here.</textarea>"></iframe>
+</body>
+</html>

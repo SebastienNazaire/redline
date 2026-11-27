@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-redline-demo>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redline – private grammar checker</title>
+  <meta name="description" content="A free, open-source browser extension that underlines spelling and grammar mistakes as you type, on any website. Runs entirely on your device.">
+  <link rel="icon" href="site/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="site/icon.svg" alt="" width="28" height="28"> Redline</a>
+    <a class="ghost" href="https://github.com/SebastienNazaire/redline">Source on GitHub</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Grammar and spelling help in every text box. <span>Private by design.</span></h1>
+      <p class="lede">Redline is a free browser extension that underlines mistakes as you type, on any website, and fixes them in one click. All the checking happens on your computer, so what you write never leaves it.</p>
+      <div class="cta">
+        <a class="button" href="https://github.com/SebastienNazaire/redline/releases/latest/download/redline-extension.zip">Download for Chrome &amp; Edge</a>
+        <a class="button secondary" href="#install">How to install</a>
+      </div>
+      <ul class="points">
+        <li><b>Works where you write.</b> Gmail, Outlook on the web, LinkedIn, Reddit, GitHub, Slack and most other sites.</li>
+        <li><b>Nothing leaves your device.</b> No account, no servers, no tracking. Works offline.</li>
+        <li><b>Free and open source.</b> MIT licensed, powered by the <a href="https://writewithharper.com">Harper</a> grammar engine.</li>
+      </ul>
+    </section>
+
+    <section class="demo" id="try">
+      <div class="section-head">
+        <h2>Try it here</h2>
+        <p id="demo-status" class="status" role="status">Loading…</p>
+      </div>
+      <div class="editors">
+        <label class="editor">
+          <span class="editor-label">Plain text box</span>
+          <textarea data-autofocus rows="7">Hi Sam,
+
+I has a apple and their going too the store tomorow. Me and him was planning to meet you their, but its alot of driving. Let me know if this this works for you.
+
+Thanks!</textarea>
+        </label>
+        <div class="editor">
+          <span class="editor-label">Rich text editor</span>
+          <div class="rich" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Rich text demo">
+            <p>The team <b>have</b> finished the report, and it's results are suprising.</p>
+            <p>We should of started sooner, but every one was busy. Could you <i>definately</i> review it by friday?</p>
+          </div>
+        </div>
+      </div>
+      <p class="legend"><span class="swatch red"></span> Correctness (spelling, grammar) <span class="swatch blue"></span> Style and clarity. The badge in the corner counts suggestions; click it to see them all.</p>
+    </section>
+
+    <section class="install" id="install">
+      <h2>Install in about a minute</h2>
+      <p>Redline isn't in the Chrome Web Store, so you load it yourself. It stays installed after you restart the browser.</p>
+      <ol class="steps">
+        <li>
+          <h3>Download and unzip</h3>
+          <p><a href="https://github.com/SebastienNazaire/redline/releases/latest/download/redline-extension.zip">Download redline-extension.zip</a>, then right-click it and choose <b>Extract All</b>. Put the folder somewhere it can stay, like Documents.</p>
+        </li>
+        <li>
+          <h3>Open the extensions page</h3>
+          <p>In Chrome, go to <code>chrome://extensions</code>. In Edge, go to <code>edge://extensions</code>.</p>
+        </li>
+        <li>
+          <h3>Turn on Developer mode</h3>
+          <p>It's a switch at the top right in Chrome, and in the left sidebar in Edge.</p>
+        </li>
+        <li>
+          <h3>Load the folder</h3>
+          <p>Click <b>Load unpacked</b> and pick the folder you extracted (the one with <code>manifest.json</code> in it). Pin the red check icon to your toolbar for quick settings.</p>
+        </li>
+      </ol>
+      <p class="note">To update later, download the new zip, replace the folder's contents, and click the reload arrow on Redline's card in the extensions page.</p>
+    </section>
+
+    <section class="faq">
+      <h2>Good to know</h2>
+      <dl>
+        <dt>How is it different from Grammarly?</dt>
+        <dd>Redline checks spelling, grammar, punctuation and word choice, and it's instant and private. It doesn't rewrite sentences with AI, detect tone, or check plagiarism.</dd>
+        <dt>Where doesn't it work?</dt>
+        <dd>Google Docs (it draws text in a way extensions can't read), code editors, desktop apps, and single-line boxes like search bars. English only.</dd>
+        <dt>Can I turn it off for a site?</dt>
+        <dd>Yes. Click the badge in a text box and choose “Turn off on this site”, or use the toolbar icon. You can also switch between American, British, Canadian, Australian and Indian English there.</dd>
+        <dt>What can it see?</dt>
+        <dd>Chrome will say it can “read and change data on all websites”. It needs that to underline text in the boxes you type in. The code is open: it reads the box you're typing in and nothing is sent over the network.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <p>Grammar engine: <a href="https://github.com/Automattic/harper">Harper</a> (Apache-2.0). Redline is MIT licensed. <a href="https://github.com/SebastienNazaire/redline">Source code</a>.</p>
+  </footer>
+
+  <script type="module" src="site/demo.js"></script>
+</body>
+</html>
