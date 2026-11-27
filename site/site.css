@@ -54,9 +54,10 @@ textarea, .rich {
 }
 textarea:focus, .rich:focus { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .rich p { margin: 0 0 12px; }
-.legend { font-size: 14px; color: var(--muted); margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.swatch { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin-left: 6px; }
-.swatch.red { background: #e5484d; margin-left: 0; }
+.legend { font-size: 14px; color: var(--muted); margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.key { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.swatch { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+.swatch.red { background: #e5484d; }
 .swatch.blue { background: var(--blue); }
 
 .install > p { color: var(--muted); max-width: 680px; }
