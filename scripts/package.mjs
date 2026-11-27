@@ -86,3 +86,13 @@ fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(out, Buffer.concat([...locals, ...centrals, end]));
 const { version } = JSON.parse(fs.readFileSync(path.join(src, 'manifest.json'), 'utf8'));
 console.log(`Wrote ${path.relative(root, out)} (v${version}, ${(fs.statSync(out).size / 1e6).toFixed(1)} MB, ${centrals.length / 2} files)`);
+
+// Tag the website's script and stylesheet links with this version, so visitors get the new demo
+// right after a release instead of copies their browser cached from the previous one.
+const indexPath = path.join(root, 'index.html');
+const html = fs.readFileSync(indexPath, 'utf8');
+const stamped = html.replace(/(site\/(?:demo\.js|site\.css))(\?v=[^"']*)?(?=["'])/g, `$1?v=${version}`);
+if (stamped !== html) {
+  fs.writeFileSync(indexPath, stamped);
+  console.log(`Updated index.html to load v${version} of the demo. Commit it with the release.`);
+}

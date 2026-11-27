@@ -58,7 +58,8 @@ npm run package     # builds dist/redline-extension.zip
 Bump `version` in `extension/manifest.json`, then:
 
 ```sh
-npm run package
+npm run package     # also tags the website's script links with the new version
+git commit -am "Release 0.2.0" && git push
 gh release create v0.2.0 dist/redline-extension.zip --title "Redline 0.2.0" --notes "What changed"
 ```
 

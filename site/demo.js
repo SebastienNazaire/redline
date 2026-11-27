@@ -1,6 +1,10 @@
 // Runs Redline's real content script on this page, wired to an in-page copy of the engine
 // instead of the extension's background worker. Same underlines, cards and badge as the extension.
-import { createEngine } from '../extension/engine.js';
+//
+// index.html loads this file as demo.js?v=<version>. The same ?v= is passed on to the engine and
+// content script, so after a release browsers fetch the new code instead of reusing cached copies.
+const version = new URL(import.meta.url).search;
+const { createEngine } = await import(`../extension/engine.js${version}`);
 
 const store = {
   async get(key) {
@@ -43,5 +47,5 @@ engine.handle({ type: 'rl:warm' }).then(
 );
 
 const script = document.createElement('script');
-script.src = new URL('../extension/content.js', import.meta.url).href;
+script.src = new URL(`../extension/content.js${version}`, import.meta.url).href;
 document.head.append(script);
